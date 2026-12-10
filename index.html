@@ -97,15 +97,15 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMdvuZDjwn4s7c
 
 /* ---------------- Question definitions ---------------- */
 const QUESTIONS = [
-  {id:1, section:"Part 1 — your ideal", prompt:"Create a group that represents your ideal of a diverse group."},
-  {id:2, section:"Part 1 — your ideal", prompt:"Create a group that represents your ideal of a racially diverse group."},
-  {id:3, section:"Part 1 — your ideal", prompt:"Create a group that represents your ideal of a gender diverse group."},
-  {id:4, section:"Part 1 — your ideal", prompt:"Create a group that represents your ideal of age diversity."},
-  {id:5, section:"Part 2 — what you believe exists", prompt:"Create a group that you feel represents the diversity in the US, broadly."},
-  {id:6, section:"Part 2 — what you believe exists", prompt:"Create a group that you feel represents the diversity in Canada, broadly."},
-  {id:7, section:"Part 2 — what you believe exists", prompt:"Create a group that you feel represents the diversity in your state or province, broadly.", requiresLocation:true}
+  {id:1, section:"Part 1 — your ideal", prompt:"Create a room with groups of people that represents your ideal of a diverse group."},
+  {id:2, section:"Part 1 — your ideal", prompt:"Create a room with groups of people that represents your ideal of a racially diverse group."},
+  {id:3, section:"Part 1 — your ideal", prompt:"Create a room with groups of people that represents your ideal of a gender diverse group."},
+  {id:4, section:"Part 1 — your ideal", prompt:"Create a room with groups of people that represents your ideal of age diversity."},
+  {id:5, section:"Part 2 — what you believe exists", prompt:"Create a room with groups of people that you feel represents the diversity in the US, broadly."},
+  {id:6, section:"Part 2 — what you believe exists", prompt:"Create a room with groups of people that you feel represents the diversity in Canada, broadly."},
+  {id:7, section:"Part 2 — what you believe exists", prompt:"Create a room with groups of people that you feel represents the diversity in your state or province, broadly.", requiresLocation:true}
 ];
-const INTERSTITIAL_TEXT = "The next set of questions will be about creating groups you believe already exist.";
+const INTERSTITIAL_TEXT = "The next set of questions will be about creating spaces that reflect places that already exist.";
 const COMPLETION_CODE = "GROUP-MAPPING-2026";
 
 /* ---------------- App state ---------------- */
@@ -218,7 +218,7 @@ async function submitCurrentQuestion(){
   if(empties.length){ alert("Please add a description for every avatar before submitting, or remove it."); return; }
   if(q.requiresLocation && !stateProvince.trim()){ alert("Please tell us what state or province you live in."); return; }
   if(avatars.length === 0){
-    const ok = confirm("You haven't placed any avatars for this group. Submit an empty group?");
+    const ok = confirm("You haven't placed any groups for this room. Submit an empty room?");
     if(!ok) return;
   }
 
@@ -417,7 +417,7 @@ function modalHtml(avatar){
   return `<div class="modal-overlay">
     <div class="modal">
       <h3>Who does this avatar represent?</h3>
-      <p>Describe this person or group member as specifically or broadly as you like (e.g. "White men," "Black women," "a nonbinary teenager").</p>
+      <p>Describe this group as specifically or broadly as you like. For example, you might list the demographics of this group you are thinking of.</p>
       <textarea id="avatar-detail-input">${escapeHtml(avatar.details||"")}</textarea>
       <div class="modal-actions">
         <button class="btn quiet" id="cancel-detail-btn">Cancel</button>
